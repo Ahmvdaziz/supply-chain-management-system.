@@ -1,0 +1,16 @@
+export declare const API_BASE = "http://localhost:3001";
+type ToastType = "success" | "error" | "info";
+export declare function showToast(message: string, type?: ToastType, duration?: number): void;
+export declare function showPageLoader(): void;
+export declare function validateEmail(email: string): boolean;
+export declare function validatePassword(password: string): boolean;
+export declare function setFieldError(fieldId: string, message: string): void;
+export declare function clearFieldError(fieldId: string): void;
+export declare function clearAllErrors(form: HTMLElement): void;
+export declare function initNavbarScroll(): void;
+export declare function initMobileNav(): void;
+export declare function setActiveNavLink(): void;
+export declare function initScrollAnimations(): void;
+export declare function initContactForm(): void;
+export declare function initLanding(): void;
+export {};

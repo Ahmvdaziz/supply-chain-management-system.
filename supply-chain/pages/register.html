@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — SupplyChain Pro</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛓️</text></svg>" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">
+        <div class="brand-icon">⛓</div>
+        <span>Supply<span>Pro</span></span>
+      </a>
+      <ul class="navbar-nav" id="main-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html" class="active">Register</a></li>
+        <li><a href="dashboard.html" class="btn-nav-cta">Dashboard →</a></li>
+      </ul>
+      <button class="navbar-toggle" id="nav-toggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Auth Page -->
+  <div class="auth-page">
+    <div class="auth-bg"></div>
+    <div class="auth-bg-grid"></div>
+
+    <div class="auth-container" style="max-width:520px">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="auth-logo">⛓</div>
+          <h1 class="auth-title">Create Account</h1>
+          <p class="auth-subtitle">Join SupplyPro — it's free to start</p>
+        </div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name</label>
+            <input
+              class="form-input"
+              type="text"
+              id="reg-name"
+              placeholder="John Doe"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email Address</label>
+            <input
+              class="form-input"
+              type="email"
+              id="reg-email"
+              placeholder="you@company.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-role">Role</label>
+            <select class="form-input" id="reg-role">
+              <option value="viewer">Viewer — Read-only access</option>
+              <option value="manager">Manager — Manage inventory & shipments</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reg-password">Password</label>
+              <div style="position:relative">
+                <input
+                  class="form-input"
+                  type="password"
+                  id="reg-password"
+                  placeholder="Min. 6 characters"
+                  autocomplete="new-password"
+                  style="padding-right:44px"
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-target="reg-password"
+                  style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;color:var(--slate-400)"
+                >👁</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-confirm">Confirm Password</label>
+              <div style="position:relative">
+                <input
+                  class="form-input"
+                  type="password"
+                  id="reg-confirm"
+                  placeholder="Repeat password"
+                  autocomplete="new-password"
+                  style="padding-right:44px"
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-target="reg-confirm"
+                  style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;color:var(--slate-400)"
+                >👁</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Password strength indicator -->
+          <div id="password-strength" style="margin-top:-12px;margin-bottom:16px;display:none">
+            <div style="display:flex;gap:4px;margin-bottom:4px">
+              <div class="strength-bar" style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,0.08)"></div>
+              <div class="strength-bar" style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,0.08)"></div>
+              <div class="strength-bar" style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,0.08)"></div>
+              <div class="strength-bar" style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,0.08)"></div>
+            </div>
+            <span id="strength-label" style="font-size:0.72rem;font-family:var(--font-mono);color:var(--slate-400)"></span>
+          </div>
+
+          <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:24px">
+            <input type="checkbox" id="terms-agree" style="accent-color:var(--amber-400);margin-top:3px" />
+            <label for="terms-agree" style="font-size:0.83rem;color:var(--slate-400);cursor:pointer;line-height:1.5">
+              I agree to the <a href="#" style="color:var(--amber-400)">Terms of Service</a>
+              and <a href="#" style="color:var(--amber-400)">Privacy Policy</a>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="register-btn" style="width:100%;justify-content:center;padding:14px">
+            Create Account →
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          Already have an account?
+          <a href="login.html">Sign in →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initRegister } from '../ts/auth.js';
+    import { initNavbarScroll, initMobileNav } from '../ts/main.js';
+    initRegister();
+    initNavbarScroll();
+    initMobileNav();
+  </script>
+
+  <script>
+    // Password strength meter
+    const passInput = document.getElementById('reg-password');
+    const strengthEl = document.getElementById('password-strength');
+    const labelEl = document.getElementById('strength-label');
+    const bars = document.querySelectorAll('.strength-bar');
+
+    const levels = [
+      { min: 0, label: '', color: '' },
+      { min: 1, label: 'Weak', color: 'var(--red-500)' },
+      { min: 6, label: 'Fair', color: 'var(--yellow-500)' },
+      { min: 10, label: 'Good', color: 'var(--amber-400)' },
+      { min: 14, label: 'Strong', color: 'var(--green-500)' },
+    ];
+
+    function getStrength(pass) {
+      let score = 0;
+      if (pass.length >= 6) score++;
+      if (pass.length >= 10) score++;
+      if (/[A-Z]/.test(pass) && /[a-z]/.test(pass)) score++;
+      if (/[0-9]/.test(pass)) score++;
+      if (/[^A-Za-z0-9]/.test(pass)) score++;
+      return Math.min(score, 4);
+    }
+
+    passInput.addEventListener('input', () => {
+      const val = passInput.value;
+      if (!val) { strengthEl.style.display = 'none'; return; }
+      strengthEl.style.display = 'block';
+      const strength = getStrength(val);
+      const colors = ['', 'var(--red-500)', 'var(--yellow-500)', 'var(--amber-400)', 'var(--green-500)'];
+      const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+      bars.forEach((bar, i) => {
+        bar.style.background = i < strength ? colors[strength] : 'rgba(255,255,255,0.08)';
+      });
+      labelEl.textContent = labels[strength] || '';
+      labelEl.style.color = colors[strength] || 'var(--slate-400)';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Admin User",
+      "email": "admin@supply.com",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "name": "Ahmed Aziz Atia",
+      "email": "ahmvdaziz@gmail.com",
+      "password": "123456",
+      "role": "admin",
+      "id": 2
+    },
+    {
+      "name": "Ahmed Aziz Atia",
+      "email": "Ahmvdaziz@gmail.com",
+      "password": "12345678",
+      "role": "viewer",
+      "id": 3
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Laptop",
+      "stock": 999,
+      "category": "Electronics",
+      "status": "In Stock",
+      "price": 1200
+    },
+    {
+      "id": 2,
+      "name": "Phone",
+      "stock": 20,
+      "category": "Electronics",
+      "status": "In Stock",
+      "price": 699
+    },
+    {
+      "id": 3,
+      "name": "Desk Chair",
+      "stock": 5,
+      "category": "Furniture",
+      "status": "Low Stock",
+      "price": 350
+    },
+    {
+      "id": 4,
+      "name": "Monitor",
+      "stock": 8,
+      "category": "Electronics",
+      "status": "In Stock",
+      "price": 450
+    },
+    {
+      "id": 5,
+      "name": "Keyboard",
+      "stock": 0,
+      "category": "Accessories",
+      "status": "Out of Stock",
+      "price": 120
+    },
+    {
+      "id": 6,
+      "name": "Mouse",
+      "stock": 15,
+      "category": "Accessories",
+      "status": "In Stock",
+      "price": 60
+    },
+    {
+      "name": "ZOZ",
+      "stock": 10,
+      "category": "Accessories",
+      "price": 2000,
+      "status": "In Stock",
+      "id": 7
+    }
+  ],
+  "shipments": [
+    {
+      "id": 1,
+      "tracking": "SCM-2024-001",
+      "origin": "Shanghai",
+      "destination": "Cairo",
+      "status": "In Transit",
+      "eta": "2025-08-10",
+      "items": 3
+    },
+    {
+      "id": 2,
+      "tracking": "SCM-2024-002",
+      "origin": "Dubai",
+      "destination": "Cairo",
+      "status": "Delivered",
+      "eta": "2025-07-28",
+      "items": 7
+    },
+    {
+      "id": 3,
+      "tracking": "SCM-2024-003",
+      "origin": "London",
+      "destination": "Cairo",
+      "status": "Processing",
+      "eta": "2025-08-20",
+      "items": 2
+    }
+  ]
+}

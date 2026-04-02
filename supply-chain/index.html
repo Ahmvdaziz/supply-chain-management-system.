@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SupplyChain Pro — Intelligent Supply Chain Management</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛓️</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <div class="brand-icon">⛓</div>
+        <span>Supply<span>Pro</span></span>
+      </a>
+      <ul class="navbar-nav" id="main-nav">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="pages/login.html">Login</a></li>
+        <li><a href="pages/register.html">Register</a></li>
+        <li><a href="pages/dashboard.html" class="btn-nav-cta">Dashboard →</a></li>
+      </ul>
+      <button class="navbar-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Supply Chain Management System</div>
+        <h1 class="hero-title">
+          Control Your<br>
+          Supply Chain<br>
+          <span class="accent">End-to-End</span>
+        </h1>
+        <p class="hero-desc">
+          Real-time inventory tracking, intelligent analytics, and seamless
+          shipment management — all in one powerful platform built for modern supply chains.
+        </p>
+        <div class="hero-actions">
+          <a href="pages/register.html" class="btn btn-primary btn-lg">Get Started Free →</a>
+          <a href="pages/login.html" class="btn btn-outline btn-lg">Sign In</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num"><span class="counter" data-target="2400">0</span>+</div>
+            <div class="hero-stat-label">Products Tracked</div>
+          </div>
+          <div>
+            <div class="hero-stat-num"><span class="counter" data-target="98">0</span>%</div>
+            <div class="hero-stat-label">Uptime SLA</div>
+          </div>
+          <div>
+            <div class="hero-stat-num"><span class="counter" data-target="150">0</span>+</div>
+            <div class="hero-stat-label">Global Routes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+          <!-- Main Card -->
+          <div class="hero-card hero-card-main">
+            <div class="hc-label">Inventory Overview</div>
+            <div class="hc-title">Stock Levels by Category</div>
+            <div class="hc-bar-row">
+              <div class="hc-bar-label">Electronics</div>
+              <div class="hc-bar-track"><div class="hc-bar-fill" style="width:80%"></div></div>
+              <div class="hc-bar-val">80%</div>
+            </div>
+            <div class="hc-bar-row">
+              <div class="hc-bar-label">Furniture</div>
+              <div class="hc-bar-track"><div class="hc-bar-fill" style="width:45%"></div></div>
+              <div class="hc-bar-val">45%</div>
+            </div>
+            <div class="hc-bar-row">
+              <div class="hc-bar-label">Accessories</div>
+              <div class="hc-bar-track"><div class="hc-bar-fill" style="width:62%"></div></div>
+              <div class="hc-bar-val">62%</div>
+            </div>
+            <div class="hc-bar-row">
+              <div class="hc-bar-label">Clothing</div>
+              <div class="hc-bar-track"><div class="hc-bar-fill" style="width:30%"></div></div>
+              <div class="hc-bar-val">30%</div>
+            </div>
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:8px">
+              <span class="hc-status-dot"></span>
+              <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--slate-400)">Live data sync active</span>
+            </div>
+          </div>
+
+          <!-- Mini Card -->
+          <div class="hero-card hero-card-mini">
+            <div class="hc-label">Active Shipment</div>
+            <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--amber-400);margin-bottom:8px">SCM-2024-001</div>
+            <div style="font-size:0.85rem;color:var(--white);font-weight:600;margin-bottom:4px">Shanghai → Cairo</div>
+            <div style="font-size:0.75rem;color:var(--slate-400);margin-bottom:12px">3 items · ETA Aug 10</div>
+            <span class="badge badge-blue">In Transit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features ── -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-label">Core Capabilities</div>
+      <h2 class="section-title">Everything You Need<br>to Run Your Chain</h2>
+      <p class="section-desc">
+        From raw materials to final delivery — SupplyPro gives your team the tools
+        to make smarter, faster decisions.
+      </p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=100&q=80" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md);" alt="Inventory Box"></div>
+          <div class="feature-title">Inventory Management</div>
+          <p class="feature-desc">
+            Track every SKU in real-time. Get instant low-stock alerts, manage
+            product categories, and maintain optimal stock levels across all locations.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&q=80" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md);" alt="Analytics"></div>
+          <div class="feature-title">Analytics & Reporting</div>
+          <p class="feature-desc">
+            Turn your supply chain data into actionable insights. Monitor KPIs,
+            spot trends, and forecast demand with precision dashboards.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=100&q=80" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md);" alt="Shipment"></div>
+          <div class="feature-title">Shipment Tracking</div>
+          <p class="feature-desc">
+            Real-time visibility across global shipping routes. Track shipments from
+            origin to destination with live status updates and ETA predictions.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><img src="https://images.unsplash.com/photo-1614064641913-6b05f41bbb24?w=100&q=80" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md);" alt="Security"></div>
+          <div class="feature-title">Role-Based Access</div>
+          <p class="feature-desc">
+            Granular permission controls for Admins, Managers, and Viewers.
+            Keep sensitive data secure while enabling team collaboration.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><img src="https://images.unsplash.com/photo-1598448831613-7d34bc7e47a2?w=100&q=80" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md);" alt="Sync"></div>
+          <div class="feature-title">Real-Time Sync</div>
+          <p class="feature-desc">
+            Data updates instantly across your entire team. No refreshing, no
+            stale data — everyone sees the same live picture of your supply chain.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><img src="https://images.unsplash.com/photo-1574780516641-fc8929e7c5df?w=100&q=80" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md);" alt="Global"></div>
+          <div class="feature-title">Global Routes</div>
+          <p class="feature-desc">
+            Manage international supply chains with support for multi-origin
+            shipments, customs tracking, and 150+ global shipping corridors.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ── -->
+  <section class="about" id="about">
+    <div class="container">
+      <div>
+        <div class="section-label">About SupplyPro</div>
+        <h2 class="section-title">Built for Modern<br>Supply Chains</h2>
+        <p class="section-desc">
+          SupplyPro was built by logistics engineers who were frustrated by outdated,
+          clunky supply chain tools. We set out to build something that's fast, intuitive,
+          and powerful enough to handle real-world complexity.
+        </p>
+        <div class="about-metrics">
+          <div class="metric-card">
+            <div class="metric-num">99.8%</div>
+            <div class="metric-label">Platform Uptime</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num">50ms</div>
+            <div class="metric-label">Average Response Time</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num">500+</div>
+            <div class="metric-label">Enterprise Clients</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num">24/7</div>
+            <div class="metric-label">Support Coverage</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual">
+        <div class="about-img-block main">🏭</div>
+        <div class="about-img-block accent">🚛</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Contact Our Team</h2>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="section-desc" style="margin-bottom:40px">
+            Have questions about SupplyPro? Our team of supply chain experts is ready
+            to help you get started or answer any technical questions.
+          </p>
+          <div class="contact-item">
+            <div class="contact-item-icon">📧</div>
+            <div>
+              <div class="contact-item-title">Email Us</div>
+              <div class="contact-item-value">hello@supplypro.io</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <div class="contact-item-title">Call Us</div>
+              <div class="contact-item-value">+1 (800) 555-CHAIN</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-title">Headquarters</div>
+              <div class="contact-item-value">Dubai, UAE · New York, USA</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <form id="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="contact-name">Full Name</label>
+                <input class="form-input" type="text" id="contact-name" placeholder="John Doe" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-email">Email Address</label>
+                <input class="form-input" type="email" id="contact-email" placeholder="john@company.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-subject">Subject</label>
+              <input class="form-input" type="text" id="contact-subject" placeholder="How can we help?" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-message">Message</label>
+              <textarea class="form-input" id="contact-message" rows="5" placeholder="Tell us about your supply chain needs..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="navbar-brand" style="margin-bottom:12px">
+            <div class="brand-icon">⛓</div>
+            <span>Supply<span style="color:var(--amber-400)">Pro</span></span>
+          </div>
+          <p class="footer-brand-desc">
+            The intelligent supply chain management platform for modern businesses.
+            Track, manage, and optimize from one unified dashboard.
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Product</div>
+          <ul class="footer-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="pages/dashboard.html">Dashboard</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">API Docs</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Company</div>
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Legal</div>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 SupplyPro. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Twitter</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initLanding } from './ts/main.js';
+    initLanding();
+  </script>
+</body>
+</html>

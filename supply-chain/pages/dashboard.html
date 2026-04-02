@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SupplyChain Pro</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛓️</text></svg>" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       DASHBOARD LAYOUT
+       ════════════════════════════════ -->
+  <div class="dashboard-layout">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">⛓</div>
+        <div>
+          <div class="sidebar-brand">Supply<span>Pro</span></div>
+          <div style="font-size:0.65rem;font-family:var(--font-mono);color:var(--slate-400)">v2.4.1</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+        <button
+          class="sidebar-link active"
+          data-panel="panel-overview"
+          data-title="Overview"
+        >
+          <span class="icon">📊</span> Overview
+        </button>
+        <button
+          class="sidebar-link"
+          data-panel="panel-products"
+          data-title="Products"
+        >
+          <span class="icon">📦</span> Products
+          <span class="badge-count" id="product-count">—</span>
+        </button>
+        <button
+          class="sidebar-link"
+          data-panel="panel-shipments"
+          data-title="Shipments"
+        >
+          <span class="icon">🚢</span> Shipments
+        </button>
+
+        <div class="sidebar-section-label">Management</div>
+        <button
+          class="sidebar-link admin-only"
+          data-panel="panel-users"
+          data-title="Users"
+        >
+          <span class="icon">👥</span> Users
+        </button>
+        <button
+          class="sidebar-link"
+          data-panel="panel-reports"
+          data-title="Reports"
+        >
+          <span class="icon">📈</span> Reports
+        </button>
+        <button
+          class="sidebar-link"
+          data-panel="panel-settings"
+          data-title="Settings"
+        >
+          <span class="icon">⚙️</span> Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar" id="sidebar-avatar">A</div>
+          <div>
+            <div class="sidebar-username" id="sidebar-username">Loading...</div>
+            <div class="sidebar-role" id="sidebar-role">—</div>
+          </div>
+        </div>
+        <button class="btn btn-danger btn-sm logout-btn" style="width:100%;justify-content:center">
+          🚪 Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── Main Content ── -->
+    <main class="dashboard-main">
+
+      <!-- Dashboard Header -->
+      <header class="dashboard-header">
+        <div>
+          <div class="dashboard-header-title" id="header-title">Overview</div>
+          <div class="dashboard-header-breadcrumb" id="header-breadcrumb">Dashboard / Overview</div>
+        </div>
+        <div class="dashboard-header-right">
+          <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="global-search" placeholder="Search anything..." />
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--slate-400)">
+            👋 <span id="header-user">User</span>
+          </div>
+          <button class="btn btn-danger btn-sm logout-btn">Logout</button>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+
+        <!-- ═══════════════════════
+             PANEL: OVERVIEW
+             ═══════════════════════ -->
+        <div class="dashboard-panel active" id="panel-overview">
+          <!-- KPIs -->
+          <div class="kpi-grid" id="kpi-grid">
+            <!-- Populated by JS -->
+            <div class="kpi-card"><div class="skeleton" style="height:80px"></div></div>
+            <div class="kpi-card"><div class="skeleton" style="height:80px"></div></div>
+            <div class="kpi-card"><div class="skeleton" style="height:80px"></div></div>
+            <div class="kpi-card"><div class="skeleton" style="height:80px"></div></div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px">
+            <div class="card">
+              <div style="font-size:0.82rem;font-family:var(--font-mono);color:var(--amber-400);margin-bottom:16px;text-transform:uppercase;letter-spacing:1px">Quick Actions</div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px">
+                <button class="btn btn-primary btn-sm admin-only" onclick="openModal('add-product-modal')">+ Add Product</button>
+                <button class="btn btn-ghost btn-sm" data-panel="panel-shipments" data-title="Shipments" style="cursor:pointer">
+                  📦 View Shipments
+                </button>
+                <button class="btn btn-ghost btn-sm" data-panel="panel-reports" data-title="Reports" style="cursor:pointer">
+                  📈 Reports
+                </button>
+              </div>
+            </div>
+            <div class="card">
+              <div style="font-size:0.82rem;font-family:var(--font-mono);color:var(--amber-400);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px">System Status</div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.85rem">
+                  <span style="color:var(--slate-400)">JSON Server</span>
+                  <span id="server-status" class="badge badge-yellow">Checking...</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.85rem">
+                  <span style="color:var(--slate-400)">Data Sync</span>
+                  <span class="badge badge-green">Active</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.85rem">
+                  <span style="color:var(--slate-400)">Auth Session</span>
+                  <span class="badge badge-green">Valid</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Products Preview -->
+          <div class="table-wrapper">
+            <div class="table-header">
+              <div>
+                <div class="table-title">Recent Products</div>
+                <div class="table-subtitle">Latest inventory items</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" data-panel="panel-products" data-title="Products" style="cursor:pointer">View All →</button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Stock</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="overview-products-tbody">
+                <tr><td colspan="5" style="text-align:center;padding:32px;color:var(--slate-400)">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════
+             PANEL: PRODUCTS
+             ═══════════════════════ -->
+        <div class="dashboard-panel" id="panel-products">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:16px">
+            <div>
+              <h2 style="font-size:1.4rem;margin-bottom:4px">Products</h2>
+              <p style="font-size:0.85rem;color:var(--slate-400)">Manage your inventory catalogue</p>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="product-search" placeholder="Search products..." />
+              </div>
+              <select class="form-input" id="category-filter" style="width:auto;padding:8px 14px;font-size:0.85rem">
+                <option value="all">All Categories</option>
+              </select>
+              <button class="btn btn-primary btn-sm admin-only" onclick="openModal('add-product-modal')">+ Add Product</button>
+            </div>
+          </div>
+
+          <div class="products-grid" id="products-grid">
+            <!-- Populated by JS (skeleton shown initially) -->
+          </div>
+        </div>
+
+        <!-- ═══════════════════════
+             PANEL: SHIPMENTS
+             ═══════════════════════ -->
+        <div class="dashboard-panel" id="panel-shipments">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+            <div>
+              <h2 style="font-size:1.4rem;margin-bottom:4px">Shipments</h2>
+              <p style="font-size:0.85rem;color:var(--slate-400)">Track all inbound and outbound shipments</p>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <div class="table-header">
+              <div>
+                <div class="table-title">All Shipments</div>
+                <div class="table-subtitle">Real-time tracking data</div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <span class="badge badge-green">● Live</span>
+              </div>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Tracking #</th>
+                  <th>Origin</th>
+                  <th>Destination</th>
+                  <th>Status</th>
+                  <th>ETA</th>
+                  <th>Items</th>
+                </tr>
+              </thead>
+              <tbody id="shipments-tbody">
+                <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--slate-400)">Loading shipments...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════
+             PANEL: USERS (Admin)
+             ═══════════════════════ -->
+        <div class="dashboard-panel admin-only" id="panel-users">
+          <div style="margin-bottom:24px">
+            <h2 style="font-size:1.4rem;margin-bottom:4px">Users</h2>
+            <p style="font-size:0.85rem;color:var(--slate-400)">Manage team members and access roles</p>
+          </div>
+          <div class="card" style="text-align:center;padding:60px">
+            <div style="font-size:3rem;margin-bottom:16px">👥</div>
+            <h3 style="margin-bottom:8px">User Management</h3>
+            <p style="color:var(--slate-400);font-size:0.88rem;max-width:400px;margin:0 auto 24px">
+              Invite team members, assign roles, and control access permissions across your organization.
+            </p>
+            <button class="btn btn-primary" onclick="openModal('add-product-modal')">
+              + Invite User
+            </button>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════
+             PANEL: REPORTS
+             ═══════════════════════ -->
+        <div class="dashboard-panel" id="panel-reports">
+          <div style="margin-bottom:24px">
+            <h2 style="font-size:1.4rem;margin-bottom:4px">Reports</h2>
+            <p style="font-size:0.85rem;color:var(--slate-400)">Analytics and business intelligence</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px">
+            <div class="card" style="text-align:center;padding:36px;cursor:pointer" onclick="alert('Report generated!')">
+              <div style="font-size:2.5rem;margin-bottom:12px">📊</div>
+              <h3 style="font-size:1rem;margin-bottom:8px">Inventory Report</h3>
+              <p style="font-size:0.82rem;color:var(--slate-400)">Full stock levels and value analysis</p>
+              <div class="btn btn-ghost btn-sm" style="margin-top:16px;display:inline-flex">Generate →</div>
+            </div>
+            <div class="card" style="text-align:center;padding:36px;cursor:pointer" onclick="alert('Report generated!')">
+              <div style="font-size:2.5rem;margin-bottom:12px">🚢</div>
+              <h3 style="font-size:1rem;margin-bottom:8px">Shipment Report</h3>
+              <p style="font-size:0.82rem;color:var(--slate-400)">Delivery performance and route analysis</p>
+              <div class="btn btn-ghost btn-sm" style="margin-top:16px;display:inline-flex">Generate →</div>
+            </div>
+            <div class="card" style="text-align:center;padding:36px;cursor:pointer" onclick="alert('Report generated!')">
+              <div style="font-size:2.5rem;margin-bottom:12px">💰</div>
+              <h3 style="font-size:1rem;margin-bottom:8px">Cost Report</h3>
+              <p style="font-size:0.82rem;color:var(--slate-400)">Supply chain cost breakdown and savings</p>
+              <div class="btn btn-ghost btn-sm" style="margin-top:16px;display:inline-flex">Generate →</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════
+             PANEL: SETTINGS
+             ═══════════════════════ -->
+        <div class="dashboard-panel" id="panel-settings">
+          <div style="margin-bottom:24px">
+            <h2 style="font-size:1.4rem;margin-bottom:4px">Settings</h2>
+            <p style="font-size:0.85rem;color:var(--slate-400)">Manage your account and preferences</p>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:800px">
+            <div class="card">
+              <h3 style="font-size:1rem;margin-bottom:20px">Profile</h3>
+              <div class="form-group">
+                <label class="form-label">Display Name</label>
+                <input class="form-input" type="text" id="settings-name" placeholder="Your name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input class="form-input" type="email" id="settings-email" placeholder="your@email.com" disabled style="opacity:0.6" />
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="saveSettings()">Save Changes</button>
+            </div>
+            <div class="card">
+              <h3 style="font-size:1rem;margin-bottom:20px">Preferences</h3>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+                <span style="font-size:0.88rem">Email Notifications</span>
+                <input type="checkbox" checked style="accent-color:var(--amber-400);width:18px;height:18px" />
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+                <span style="font-size:0.88rem">Low Stock Alerts</span>
+                <input type="checkbox" checked style="accent-color:var(--amber-400);width:18px;height:18px" />
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span style="font-size:0.88rem">Shipment Updates</span>
+                <input type="checkbox" style="accent-color:var(--amber-400);width:18px;height:18px" />
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:24px;max-width:800px">
+            <div class="card" style="border-color:rgba(239,68,68,0.2)">
+              <h3 style="font-size:1rem;color:var(--red-500);margin-bottom:12px">Danger Zone</h3>
+              <p style="font-size:0.85rem;color:var(--slate-400);margin-bottom:16px">These actions are irreversible. Please proceed with caution.</p>
+              <button class="btn btn-danger btn-sm logout-btn">Sign Out of All Devices</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /dashboard-content -->
+    </main>
+  </div><!-- /dashboard-layout -->
+
+  <!-- Mobile Sidebar Toggle -->
+  <button class="sidebar-mobile-toggle" id="mobile-sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+
+  <!-- ════════════════════════
+       MODALS
+       ════════════════════════ -->
+
+  <!-- Add Product Modal -->
+  <div class="modal-overlay" id="add-product-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem">Add New Product</h3>
+        <button class="modal-close" data-close-modal="add-product-modal">✕</button>
+      </div>
+      <form id="add-product-form">
+        <div class="form-group">
+          <label class="form-label">Product Name</label>
+          <input class="form-input" type="text" id="add-name" placeholder="e.g. Wireless Keyboard" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-input" id="add-category" required>
+              <option value="">Select category</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Furniture">Furniture</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Food">Food</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stock Units</label>
+            <input class="form-input" type="number" id="add-stock" placeholder="0" min="0" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Unit Price ($)</label>
+          <input class="form-input" type="number" id="add-price" placeholder="0.00" min="0" step="0.01" required />
+        </div>
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button type="button" class="btn btn-ghost" data-close-modal="add-product-modal" style="flex:1;justify-content:center">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="add-product-btn" style="flex:1;justify-content:center">Add Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Product Modal -->
+  <div class="modal-overlay" id="edit-product-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem">Edit Product</h3>
+        <button class="modal-close" data-close-modal="edit-product-modal">✕</button>
+      </div>
+      <form id="edit-product-form">
+        <input type="hidden" id="edit-id" />
+        <div class="form-group">
+          <label class="form-label">Product Name</label>
+          <input class="form-input" type="text" id="edit-name" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-input" id="edit-category" required>
+              <option value="Electronics">Electronics</option>
+              <option value="Furniture">Furniture</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Food">Food</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stock Units</label>
+            <input class="form-input" type="number" id="edit-stock" min="0" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Unit Price ($)</label>
+          <input class="form-input" type="number" id="edit-price" min="0" step="0.01" required />
+        </div>
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button type="button" class="btn btn-ghost" data-close-modal="edit-product-modal" style="flex:1;justify-content:center">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="edit-product-btn" style="flex:1;justify-content:center">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay" id="delete-modal">
+    <div class="modal" style="max-width:400px;text-align:center">
+      <div style="font-size:3rem;margin-bottom:16px">🗑️</div>
+      <h3 style="font-size:1.1rem;margin-bottom:8px">Delete Product</h3>
+      <p style="font-size:0.88rem;color:var(--slate-400);margin-bottom:24px">
+        Are you sure you want to delete <strong id="delete-product-name" style="color:var(--white)"></strong>?
+        This action cannot be undone.
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center">
+        <button class="btn btn-ghost" data-close-modal="delete-modal">Cancel</button>
+        <button class="btn btn-danger" id="confirm-delete-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initDashboard } from '../ts/dashboard.js';
+
+    initDashboard().then(() => {
+      // Populate overview products table
+      const products = window.__allProducts || [];
+    });
+
+    // Wire overview quick-action buttons that navigate to panels
+    document.querySelectorAll('[data-panel]').forEach(btn => {
+      if (btn.tagName === 'BUTTON' || btn.tagName === 'DIV') {
+        btn.style.cursor = 'pointer';
+      }
+    });
+
+    // Settings panel auto-fill
+    setTimeout(() => {
+      const user = JSON.parse(localStorage.getItem('scm_user') || '{}');
+      const nameEl = document.getElementById('settings-name');
+      const emailEl = document.getElementById('settings-email');
+      if (nameEl && user.name) nameEl.value = user.name;
+      if (emailEl && user.email) emailEl.value = user.email;
+    }, 500);
+
+    // Server status check
+    fetch('http://localhost:3001/users')
+      .then(() => {
+        const el = document.getElementById('server-status');
+        if (el) { el.className = 'badge badge-green'; el.textContent = 'Connected'; }
+      })
+      .catch(() => {
+        const el = document.getElementById('server-status');
+        if (el) { el.className = 'badge badge-red'; el.textContent = 'Offline'; }
+      });
+  </script>
+
+  <script>
+    function saveSettings() {
+      const name = document.getElementById('settings-name')?.value;
+      if (name) {
+        const user = JSON.parse(localStorage.getItem('scm_user') || '{}');
+        user.name = name;
+        localStorage.setItem('scm_user', JSON.stringify(user));
+        const usernameEl = document.getElementById('sidebar-username');
+        const avatarEl = document.getElementById('sidebar-avatar');
+        const headerUser = document.getElementById('header-user');
+        if (usernameEl) usernameEl.textContent = name;
+        if (avatarEl) avatarEl.textContent = name.charAt(0).toUpperCase();
+        if (headerUser) headerUser.textContent = name;
+        // Show toast via global (imported in module)
+        console.log('Settings saved');
+      }
+    }
+
+    // Wire overview product rows after dashboard loads
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        // Populate overview table from products-grid after load
+        const observer = new MutationObserver(() => {
+          const cards = document.querySelectorAll('.product-card');
+          if (!cards.length) return;
+          const tbody = document.getElementById('overview-products-tbody');
+          if (!tbody) return;
+          const rows = Array.from(cards).slice(0, 5).map(card => {
+            const name = card.querySelector('.product-name')?.textContent || '';
+            const cat = card.querySelector('.product-category')?.textContent || '';
+            const stock = card.querySelector('.product-stock-num')?.textContent || '';
+            const price = card.querySelector('.product-price')?.textContent || '';
+            const badge = card.querySelector('.badge')?.outerHTML || '';
+            return `<tr>
+              <td style="font-weight:600">${name}</td>
+              <td style="font-size:0.82rem;color:var(--slate-400)">${cat}</td>
+              <td style="font-family:var(--font-mono);color:var(--amber-400)">${stock}</td>
+              <td style="font-family:var(--font-mono)">${price}</td>
+              <td>${badge}</td>
+            </tr>`;
+          });
+          tbody.innerHTML = rows.join('') || '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--slate-400)">No data</td></tr>';
+          observer.disconnect();
+        });
+        const grid = document.getElementById('products-grid');
+        if (grid) observer.observe(grid, { childList: true, subtree: true });
+      }, 100);
+    });
+  </script>
+
+</body>
+</html>
