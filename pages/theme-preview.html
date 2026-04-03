@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light Mode Preview - SupplyChain Pro</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .demo-container {
+      padding: 40px;
+      min-height: 100vh;
+    }
+    .demo-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .demo-instruction {
+      background: var(--navy-800);
+      border: 2px solid var(--amber-400);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 32px;
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <div class="demo-instruction">
+      <h2 style="margin-bottom: 12px; color: var(--amber-400);">✨ Light Mode Enhanced!</h2>
+      <p style="margin-bottom: 20px;">Click the theme toggle button below to see the amazing transformation</p>
+      <button id="theme-toggle" class="theme-toggle-btn" style="position: static; margin: 0 auto;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <p style="margin-top: 12px; font-size: 0.85rem; color: var(--slate-400);">
+        Watch the smooth 0.4s transition with ripple effect!
+      </p>
+    </div>
+
+    <div class="demo-header">
+      <h1>Light Mode Component Preview</h1>
+      <p style="color: var(--slate-400); margin-top: 8px;">
+        All components now look amazing in both light and dark modes
+      </p>
+    </div>
+
+    <div class="demo-grid">
+      <!-- Card Example -->
+      <div class="card">
+        <h3 style="margin-bottom: 12px;">Enhanced Card</h3>
+        <p style="color: var(--slate-400); margin-bottom: 16px;">
+          Cards now have beautiful shadows and smooth hover effects in light mode.
+        </p>
+        <button class="btn btn-primary btn-sm">Primary Button</button>
+      </div>
+
+      <!-- KPI Card -->
+      <div class="kpi-card">
+        <div class="kpi-label">Total Products</div>
+        <div class="kpi-value">2,847</div>
+        <div class="kpi-change up">↑ 12.5% from last month</div>
+        <div class="kpi-icon">📦</div>
+      </div>
+
+      <!-- Feature Card -->
+      <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <div class="feature-title">Real-Time Updates</div>
+        <p class="feature-desc">
+          Data syncs instantly across your entire team with live updates.
+        </p>
+      </div>
+
+      <!-- Product Card -->
+      <div class="product-card">
+        <div class="product-card-top">
+          <div class="product-icon">💻</div>
+          <span class="badge badge-green">In Stock</span>
+        </div>
+        <div class="product-name">Laptop Pro 15</div>
+        <div class="product-category">Electronics</div>
+        <div class="product-stock-row">
+          <div>
+            <div class="product-stock-num">156</div>
+            <div class="product-stock-label">units</div>
+          </div>
+          <div class="product-price">$1,299</div>
+        </div>
+      </div>
+
+      <!-- Form Example -->
+      <div class="card">
+        <h3 style="margin-bottom: 16px;">Form Elements</h3>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="user@example.com">
+        </div>
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label class="form-label">Message</label>
+          <textarea class="form-input" rows="3" placeholder="Type your message..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width: 100%;">Submit</button>
+      </div>
+
+      <!-- Badges & Buttons -->
+      <div class="card">
+        <h3 style="margin-bottom: 16px;">Badges & Buttons</h3>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+          <span class="badge badge-green">Active</span>
+          <span class="badge badge-yellow">Pending</span>
+          <span class="badge badge-red">Urgent</span>
+          <span class="badge badge-blue">In Transit</span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-direction: column;">
+          <button class="btn btn-primary btn-sm">Primary</button>
+          <button class="btn btn-outline btn-sm">Outline</button>
+          <button class="btn btn-ghost btn-sm">Ghost</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 60px; padding: 40px; background: var(--navy-800); border-radius: var(--radius-xl);">
+      <h2 style="color: var(--amber-400); margin-bottom: 12px;">🎨 Color Perfection</h2>
+      <p style="color: var(--slate-400); max-width: 600px; margin: 0 auto;">
+        Every color has been carefully chosen for optimal contrast and readability.
+        The smooth 0.4s transition makes switching between themes a delightful experience!
+      </p>
+    </div>
+  </div>
+
+  <script type="module">
+    const toggleBtn = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('theme');
+    
+    if (savedTheme === 'light') {
+      document.body.classList.add('light-mode');
+      toggleBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>`;
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      const ripple = document.createElement('span');
+      ripple.className = 'theme-toggle-ripple';
+      toggleBtn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+      
+      const isLight = document.body.classList.toggle('light-mode');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      
+      toggleBtn.style.transform = 'rotate(180deg) scale(0.8)';
+      setTimeout(() => {
+        toggleBtn.innerHTML = isLight ? 
+          `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>` : 
+          `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>`;
+        toggleBtn.style.transform = 'rotate(0deg) scale(1)';
+      }, 150);
+    });
+  </script>
+</body>
+</html>

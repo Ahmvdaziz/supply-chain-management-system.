@@ -251,19 +251,37 @@
              PANEL: USERS (Admin)
              ═══════════════════════ -->
         <div class="dashboard-panel admin-only" id="panel-users">
-          <div style="margin-bottom:24px">
-            <h2 style="font-size:1.4rem;margin-bottom:4px">Users</h2>
-            <p style="font-size:0.85rem;color:var(--slate-400)">Manage team members and access roles</p>
+          <div style="margin-bottom:32px;display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <h2 style="font-size:1.4rem;margin-bottom:4px">👥 User Management</h2>
+              <p style="font-size:0.85rem;color:var(--slate-400)">Manage team members and access roles</p>
+            </div>
           </div>
-          <div class="card" style="text-align:center;padding:60px">
-            <div style="font-size:3rem;margin-bottom:16px">👥</div>
-            <h3 style="margin-bottom:8px">User Management</h3>
-            <p style="color:var(--slate-400);font-size:0.88rem;max-width:400px;margin:0 auto 24px">
-              Invite team members, assign roles, and control access permissions across your organization.
-            </p>
-            <button class="btn btn-primary" onclick="openModal('add-product-modal')">
-              + Invite User
-            </button>
+
+          <!-- Users Table -->
+          <div class="table-wrapper">
+            <div class="table-header">
+              <div>
+                <div class="table-title">All Users</div>
+                <div class="table-subtitle" id="users-count">Loading...</div>
+              </div>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Registered</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody">
+                <tr><td colspan="5" style="text-align:center;padding:40px;color:var(--slate-400)">
+                  <div class="skeleton" style="width:100%;height:40px"></div>
+                </td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
@@ -271,28 +289,120 @@
              PANEL: REPORTS
              ═══════════════════════ -->
         <div class="dashboard-panel" id="panel-reports">
-          <div style="margin-bottom:24px">
-            <h2 style="font-size:1.4rem;margin-bottom:4px">Reports</h2>
-            <p style="font-size:0.85rem;color:var(--slate-400)">Analytics and business intelligence</p>
+          <div style="margin-bottom:32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+            <div>
+              <h2 style="font-size:1.4rem;margin-bottom:4px">📊 Reports & Analytics</h2>
+              <p style="font-size:0.85rem;color:var(--slate-400)">Business intelligence and data insights</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" onclick="exportAllData()">
+                📥 Export All Data
+              </button>
+              <button class="btn btn-ghost btn-sm" onclick="refreshReports()">
+                🔄 Refresh
+              </button>
+            </div>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px">
-            <div class="card" style="text-align:center;padding:36px;cursor:pointer" onclick="alert('Report generated!')">
-              <div style="font-size:2.5rem;margin-bottom:12px">📊</div>
-              <h3 style="font-size:1rem;margin-bottom:8px">Inventory Report</h3>
-              <p style="font-size:0.82rem;color:var(--slate-400)">Full stock levels and value analysis</p>
-              <div class="btn btn-ghost btn-sm" style="margin-top:16px;display:inline-flex">Generate →</div>
+
+          <!-- Analytics KPIs -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px" id="reports-kpi">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Charts Grid -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px">
+            <!-- Inventory by Category Chart -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+                <h3 style="font-size:1.05rem">Inventory by Category</h3>
+                <button class="btn btn-ghost btn-sm" onclick="exportChart('inventory')">Export</button>
+              </div>
+              <div id="inventory-chart"></div>
             </div>
-            <div class="card" style="text-align:center;padding:36px;cursor:pointer" onclick="alert('Report generated!')">
-              <div style="font-size:2.5rem;margin-bottom:12px">🚢</div>
-              <h3 style="font-size:1rem;margin-bottom:8px">Shipment Report</h3>
-              <p style="font-size:0.82rem;color:var(--slate-400)">Delivery performance and route analysis</p>
-              <div class="btn btn-ghost btn-sm" style="margin-top:16px;display:inline-flex">Generate →</div>
+
+            <!-- Stock Status Chart -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+                <h3 style="font-size:1.05rem">Stock Status Overview</h3>
+                <button class="btn btn-ghost btn-sm" onclick="exportChart('status')">Export</button>
+              </div>
+              <div id="status-chart"></div>
             </div>
-            <div class="card" style="text-align:center;padding:36px;cursor:pointer" onclick="alert('Report generated!')">
-              <div style="font-size:2.5rem;margin-bottom:12px">💰</div>
-              <h3 style="font-size:1rem;margin-bottom:8px">Cost Report</h3>
-              <p style="font-size:0.82rem;color:var(--slate-400)">Supply chain cost breakdown and savings</p>
-              <div class="btn btn-ghost btn-sm" style="margin-top:16px;display:inline-flex">Generate →</div>
+
+            <!-- Shipment Status Chart -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+                <h3 style="font-size:1.05rem">Shipment Status</h3>
+                <button class="btn btn-ghost btn-sm" onclick="exportChart('shipment')">Export</button>
+              </div>
+              <div id="shipment-chart"></div>
+            </div>
+
+            <!-- Top Products Chart -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+                <h3 style="font-size:1.05rem">Top Products by Stock</h3>
+                <button class="btn btn-ghost btn-sm" onclick="exportChart('top-products')">Export</button>
+              </div>
+              <div id="top-products-chart"></div>
+            </div>
+          </div>
+
+          <!-- Detailed Reports Section -->
+          <div class="card">
+            <h3 style="font-size:1.2rem;margin-bottom:20px">📋 Generate Detailed Reports</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+              
+              <div style="border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-md);padding:20px;transition:var(--transition);cursor:pointer" 
+                   onclick="generateInventoryReport()">
+                <div style="font-size:2rem;margin-bottom:12px">📦</div>
+                <h4 style="font-size:1rem;margin-bottom:8px">Inventory Report</h4>
+                <p style="font-size:0.8rem;color:var(--slate-400);margin-bottom:12px">
+                  Complete inventory analysis with stock levels, values, and trends
+                </p>
+                <span class="badge badge-blue">CSV / PDF</span>
+              </div>
+
+              <div style="border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-md);padding:20px;transition:var(--transition);cursor:pointer" 
+                   onclick="generateShipmentReport()">
+                <div style="font-size:2rem;margin-bottom:12px">🚢</div>
+                <h4 style="font-size:1rem;margin-bottom:8px">Shipment Report</h4>
+                <p style="font-size:0.8rem;color:var(--slate-400);margin-bottom:12px">
+                  Delivery performance, route analysis, and ETA tracking
+                </p>
+                <span class="badge badge-blue">CSV / PDF</span>
+              </div>
+
+              <div style="border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-md);padding:20px;transition:var(--transition);cursor:pointer" 
+                   onclick="generateValueReport()">
+                <div style="font-size:2rem;margin-bottom:12px">💰</div>
+                <h4 style="font-size:1rem;margin-bottom:8px">Inventory Value Report</h4>
+                <p style="font-size:0.8rem;color:var(--slate-400);margin-bottom:12px">
+                  Total inventory value, cost breakdown, and financial metrics
+                </p>
+                <span class="badge badge-green">CSV / PDF</span>
+              </div>
+
+              <div style="border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-md);padding:20px;transition:var(--transition);cursor:pointer" 
+                   onclick="generateLowStockReport()">
+                <div style="font-size:2rem;margin-bottom:12px">⚠️</div>
+                <h4 style="font-size:1rem;margin-bottom:8px">Low Stock Alert Report</h4>
+                <p style="font-size:0.8rem;color:var(--slate-400);margin-bottom:12px">
+                  Products requiring immediate reorder and stock alerts
+                </p>
+                <span class="badge badge-yellow">CSV / PDF</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Report History -->
+          <div class="card" style="margin-top:24px">
+            <h3 style="font-size:1.05rem;margin-bottom:16px">📅 Recent Reports</h3>
+            <div id="report-history">
+              <p style="color:var(--slate-400);font-size:0.85rem;text-align:center;padding:20px">
+                No reports generated yet. Click on any report type above to get started.
+              </p>
             </div>
           </div>
         </div>
@@ -316,21 +426,21 @@
                 <label class="form-label">Email</label>
                 <input class="form-input" type="email" id="settings-email" placeholder="your@email.com" disabled style="opacity:0.6" />
               </div>
-              <button class="btn btn-primary btn-sm" onclick="saveSettings()">Save Changes</button>
+              <button class="btn btn-primary btn-sm" id="save-settings-btn">Save Changes</button>
             </div>
             <div class="card">
               <h3 style="font-size:1rem;margin-bottom:20px">Preferences</h3>
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
                 <span style="font-size:0.88rem">Email Notifications</span>
-                <input type="checkbox" checked style="accent-color:var(--amber-400);width:18px;height:18px" />
+                <input type="checkbox" id="pref-email-notif" checked style="accent-color:var(--amber-400);width:18px;height:18px" />
               </div>
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
                 <span style="font-size:0.88rem">Low Stock Alerts</span>
-                <input type="checkbox" checked style="accent-color:var(--amber-400);width:18px;height:18px" />
+                <input type="checkbox" id="pref-low-stock" checked style="accent-color:var(--amber-400);width:18px;height:18px" />
               </div>
               <div style="display:flex;align-items:center;justify-content:space-between">
                 <span style="font-size:0.88rem">Shipment Updates</span>
-                <input type="checkbox" style="accent-color:var(--amber-400);width:18px;height:18px" />
+                <input type="checkbox" id="pref-shipment-updates" style="accent-color:var(--amber-400);width:18px;height:18px" />
               </div>
             </div>
           </div>
@@ -338,7 +448,7 @@
             <div class="card" style="border-color:rgba(239,68,68,0.2)">
               <h3 style="font-size:1rem;color:var(--red-500);margin-bottom:12px">Danger Zone</h3>
               <p style="font-size:0.85rem;color:var(--slate-400);margin-bottom:16px">These actions are irreversible. Please proceed with caution.</p>
-              <button class="btn btn-danger btn-sm logout-btn">Sign Out of All Devices</button>
+              <button class="btn btn-danger btn-sm logout-btn">Sign Out</button>
             </div>
           </div>
         </div>
@@ -454,10 +564,28 @@
 
   <script type="module">
     import { initDashboard } from '../ts/dashboard.js';
+    import { initReports, exportAllData, refreshReports, exportChart, 
+             generateInventoryReport, generateShipmentReport, 
+             generateValueReport, generateLowStockReport } from '../ts/reports.js';
+
+    // Make reports functions globally available
+    window.exportAllData = exportAllData;
+    window.refreshReports = refreshReports;
+    window.exportChart = exportChart;
+    window.generateInventoryReport = generateInventoryReport;
+    window.generateShipmentReport = generateShipmentReport;
+    window.generateValueReport = generateValueReport;
+    window.generateLowStockReport = generateLowStockReport;
 
     initDashboard().then(() => {
       // Populate overview products table
       const products = window.__allProducts || [];
+      const shipments = window.__allShipments || [];
+      
+      // Initialize reports with data
+      if (products.length > 0) {
+        initReports(products, shipments);
+      }
     });
 
     // Wire overview quick-action buttons that navigate to panels

@@ -10,7 +10,6 @@ A complete, modern frontend for supply chain management built with **HTML**, **C
 ```bash
 npm install
 ```
-
 ### 2. Start JSON Server (fake backend)
 ```bash
 npm run server

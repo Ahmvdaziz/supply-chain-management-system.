@@ -90,6 +90,8 @@ function renderKPIs(products, shipments) {
 }
 // ── Render Products ───────────────────────────────────────────
 let allProducts = [];
+let allShipments = [];
+
 function getStockBadge(product) {
     if (product.stock === 0)
         return `<span class="badge badge-red">Out of Stock</span>`;
@@ -345,6 +347,62 @@ function initLogout() {
         });
     });
 }
+// ── Settings ──────────────────────────────────────────────────
+function initSettings() {
+    const user = getSession();
+    if (!user)
+        return;
+    // Populate current settings
+    const nameInput = document.getElementById("settings-name");
+    const emailInput = document.getElementById("settings-email");
+    if (nameInput)
+        nameInput.value = user.name;
+    if (emailInput)
+        emailInput.value = user.email;
+    // Load preferences from localStorage
+    const prefs = JSON.parse(localStorage.getItem("userPreferences") || "{}");
+    const emailNotifCheck = document.getElementById("pref-email-notif");
+    const lowStockCheck = document.getElementById("pref-low-stock");
+    const shipmentCheck = document.getElementById("pref-shipment-updates");
+    if (emailNotifCheck)
+        emailNotifCheck.checked = prefs.emailNotifications !== false;
+    if (lowStockCheck)
+        lowStockCheck.checked = prefs.lowStockAlerts !== false;
+    if (shipmentCheck)
+        shipmentCheck.checked = prefs.shipmentUpdates === true;
+    // Save settings button
+    const saveBtn = document.getElementById("save-settings-btn");
+    if (saveBtn) {
+        saveBtn.addEventListener("click", () => {
+            const newName = nameInput?.value.trim();
+            if (!newName) {
+                showToast("Please enter a valid name.", "error");
+                return;
+            }
+            // Update user session
+            user.name = newName;
+            localStorage.setItem("userSession", JSON.stringify(user));
+            // Save preferences
+            const newPrefs = {
+                emailNotifications: emailNotifCheck?.checked !== false,
+                lowStockAlerts: lowStockCheck?.checked !== false,
+                shipmentUpdates: shipmentCheck?.checked === true
+            };
+            localStorage.setItem("userPreferences", JSON.stringify(newPrefs));
+            // Update UI
+            const usernameEl = document.getElementById("sidebar-username");
+            const avatarEl = document.getElementById("sidebar-avatar");
+            const headerUserEl = document.getElementById("header-user");
+            if (usernameEl)
+                usernameEl.textContent = newName;
+            if (avatarEl)
+                avatarEl.textContent = newName.charAt(0).toUpperCase();
+            if (headerUserEl)
+                headerUserEl.textContent = newName;
+            showToast("Settings saved successfully!", "success");
+        });
+    }
+}
 // ── Expose functions to global scope for inline onclick ───────
 window.openEditModal = openEditModal;
 window.confirmDelete = confirmDelete;
@@ -376,14 +434,35 @@ export async function initDashboard() {
     initMobileSidebar();
     initLogout();
     initSearch();
+    initSettings();
     // Load data
     renderProductsSkeleton();
     try {
         const [products, shipments] = await Promise.all([fetchProducts(), fetchShipments()]);
         allProducts = products;
+        allShipments = shipments;
+        
+        // Expose to window for reports module
+        window.__allProducts = products;
+        window.__allShipments = shipments;
+        
         renderKPIs(products, shipments);
         renderProducts(products);
         renderShipments(shipments);
+        renderReportsAnalytics(products, shipments);
+        
+        // Load users for admin
+        if (user.role === 'admin') {
+            try {
+                const users = await fetchUsers();
+                allUsers = users;
+                renderUsers(users);
+            }
+            catch {
+                console.error('Failed to load users');
+            }
+        }
+        
         // Populate categories in filter
         const filterSelect = document.getElementById("category-filter");
         if (filterSelect) {
